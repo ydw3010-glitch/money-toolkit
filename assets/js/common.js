@@ -186,30 +186,10 @@
     });
   }
 
-  /* ---------- 상단 빠른 이동: 현재 페이지 칩이 가려졌을 때만 최소한으로 스크롤 ---------- */
-  function initQuickNav() {
-    var list = document.querySelector(".quicknav-list");
-    if (!list) return;
-    var cur = list.querySelector('[aria-current="page"]');
-    if (!cur) return;
-    if (list.scrollWidth <= list.clientWidth + 1) return;
-    var cl = cur.getBoundingClientRect();
-    var ll = list.getBoundingClientRect();
-    var pad = 8;
-    if (cl.left < ll.left + pad) {
-      list.scrollLeft = Math.max(0, list.scrollLeft + (cl.left - ll.left) - pad);
-    } else if (cl.right > ll.right - pad) {
-      list.scrollLeft = list.scrollLeft + (cl.right - ll.right) + pad;
-    }
-  }
-  window.addEventListener("resize", initQuickNav, { passive: true });
-
   /* ---------- 부트 ---------- */
   function boot() {
     initTheme();
     initYear();
-    initQuickNav();
-    setTimeout(initQuickNav, 400);
     initMoneyInputs(document);
     MT.initChips(document);
     MT.$$('input[type="range"]').forEach(function (r) {
