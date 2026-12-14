@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이트 소개 | 머니툴킷</title>
+<meta name="description" content="머니툴킷은 부업·중고거래·생활 속 돈 계산을 빠르게 끝내는 무료 계산기 모음입니다. 계산 방식과 수수료 출처, 운영 원칙을 안내합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydw3010-glitch.github.io/money-toolkit/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니툴킷">
+<meta property="og:title" content="사이트 소개 | 머니툴킷">
+<meta property="og:description" content="부업·중고거래·생활 속 돈 계산을 빠르게 끝내는 무료 계산기 모음.">
+<meta property="og:url" content="https://ydw3010-glitch.github.io/money-toolkit/about.html">
+<meta property="og:image" content="https://ydw3010-glitch.github.io/money-toolkit/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#f4f6fb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+(function(){try{var s=localStorage.getItem('mt-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="머니툴킷 홈">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">머니툴킷<small>MoneyToolkit</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="freelance-tax.html" class="nav-hide-sm">부업 실수령</a>
+      <a href="resale-margin.html" class="nav-hide-sm">리셀 마진</a>
+      <a href="about.html" aria-current="page">소개</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드로 바꾸기" title="다크 모드">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container calc-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span>
+      <span aria-current="page">사이트 소개</span>
+    </nav>
+    <h1>머니툴킷 소개</h1>
+    <p class="lead">부업과 중고거래로 돈을 벌 때 가장 자주 틀리는 계산, “수수료 떼고 얼마가 남는가”를 3초에 확인할 수 있게 만든 무료 계산기 모음입니다.</p>
+  </div>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="prose">
+        <h2>왜 만들었나</h2>
+        <p>부업을 시작하면 플랫폼마다 수수료 구조가 다릅니다. 크몽은 판매 금액 구간에 따라 요율이 달라지고 결제망 이용료와 부가세가 더해집니다. 번개장터는 2025년 9월부터 판매자 수수료가 6%로 바뀌었고, 중고나라는 2만 원 이하 거래만 수수료를 면제합니다. 프리랜서 계약에는 3.3% 원천징수가 붙습니다.</p>
+        <p>이걸 머리로 계산하면 대개 수수료 하나를 빼먹습니다. 그래서 플랫폼별 구조를 그대로 식으로 옮겨 두고, 금액만 넣으면 정산액·실수령액이 바로 나오도록 만들었습니다. 반대로 “실수령 100만원을 받으려면 얼마를 팔아야 하나”도 계산합니다.</p>
+
+        <h2>계산 방식과 출처</h2>
+        <p>수수료율은 각 플랫폼이 공개한 안내를 기준으로 넣어 두었습니다. 확인 시점과 구조는 아래와 같습니다.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">플랫폼</th><th scope="col">구조</th><th scope="col">확인 시점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>크몽</td><td>서비스 이용료 16.4% / 9.4% / 4.4% 구간 누진 + 결제망 이용료 3.3% + 부가세 10%</td><td>2024.7.1 개편 기준</td></tr>
+            <tr><td>배달의민족</td><td>배달 9.8% · 포장 6.8% (부가세 별도)</td><td>2025.4 포장 유료화 기준</td></tr>
+            <tr><td>미리캔버스</td><td>콘텐츠 로열티 비율 35% (사용수·기여도·가중치 반영)</td><td>2025.1 약관 기준</td></tr>
+            <tr><td>번개장터</td><td>안전결제 판매 수수료 6%</td><td>2025.9.17 결제분부터</td></tr>
+            <tr><td>중고나라</td><td>안심결제 판매 수수료 2.5%, 2만 원 이하 면제</td><td>2026.7.28 결제분부터</td></tr>
+            <tr><td>크림</td><td>등급 수수료 6%(Level 1) + 기본 수수료 2,500원, 부가세 별도</td><td>2026.3.2 적용 기준</td></tr>
+            <tr><td>당근</td><td>직거래 0%, 안심결제·바로구매는 구매자 부담 3.3%</td><td>2026년 확인</td></tr>
+          </tbody>
+        </table>
+        <p>플랫폼은 정책을 바꾸고, 카테고리·결제수단·판매자 등급에 따라 요율이 달라집니다. 그래서 모든 계산기에 ‘직접 입력’을 두었습니다. 정산서에 찍힌 실제 요율을 넣으면 그만큼 정확해집니다.</p>
+
+        <h2>운영 원칙</h2>
+        <ul>
+          <li><strong>무료·회원가입 없음.</strong> 모든 계산기는 로그인 없이 바로 쓸 수 있습니다.</li>
+          <li><strong>입력값은 브라우저 안에서만.</strong> 계산은 자바스크립트로 기기에서 이루어지며, 금액을 서버로 보내지 않습니다.</li>
+          <li><strong>수수료율을 숨기지 않음.</strong> 어떤 요율을 어떤 구조로 적용했는지 각 계산기 아래에 표로 적어 두었습니다.</li>
+          <li><strong>보장하지 않음.</strong> 계산 결과는 참고용입니다. 실제 정산 금액과 세금은 플랫폼 정산서와 세무 전문가의 안내를 우선하세요.</li>
+        </ul>
+
+        <h2>앞으로</h2>
+        <p>전월세 환산, 대출 이자, 연봉 실수령처럼 생활에서 자주 쓰는 계산기를 같은 방식으로 추가할 예정입니다. 필요한 계산이나 오류 제보는 아래 문의로 알려 주세요.</p>
+
+        <h2>문의</h2>
+        <p>계산 오류 제보, 요율 변경 안내, 제안은 <a href="mailto:ydw3010@gmail.com">ydw3010@gmail.com</a>로 보내 주세요. 확인 후 반영하겠습니다.</p>
+
+        <h2>면책</h2>
+        <p>이 사이트의 계산 결과는 정보 제공 목적의 참고 자료이며, 세무·법률·투자 자문이 아닙니다. 계산 결과를 근거로 한 거래·신고의 최종 판단과 책임은 이용자에게 있습니다. 플랫폼 정책 변경으로 실제 금액이 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="머니툴킷 홈">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-text">머니툴킷<small>MoneyToolkit</small></span>
+        </a>
+        <p>부업·중고거래·생활 속 돈 계산을 빠르게 끝내는 계산기 모음. 회원가입 없이, 입력한 값은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html">홈</a>
+        <a href="freelance-tax.html">부업 실수령 계산기</a>
+        <a href="resale-margin.html">리셀 마진 계산기</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 머니툴킷 · MoneyToolkit</span>
+      <span>계산 결과는 참고용입니다. 실제 정산·세금은 플랫폼 정책과 개인 상황에 따라 달라질 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+</body>
+</html>

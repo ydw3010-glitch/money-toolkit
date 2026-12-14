@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 배포 후 set-domain.sh로 실제 도메인을 채운 뒤 검색엔진에 제출하세요.
+Sitemap: https://ydw3010-glitch.github.io/money-toolkit/sitemap.xml

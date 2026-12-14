@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중고거래·리셀 순수익·마진 계산기 (당근·번개장터·중고나라·크림) | 머니툴킷</title>
+<meta name="description" content="당근·번개장터·중고나라·크림 수수료와 택배비, 포장비, 네고 여유율까지 반영해 순수익과 마진율을 계산합니다. 손익분기 판매가와 목표 마진 30% 기준 최대 매입가를 자동으로 알려 줍니다.">
+<meta name="keywords" content="리셀 마진 계산기, 중고거래 수수료, 순수익 계산, 번개장터 수수료 6%, 중고나라 수수료, 손익분기 판매가, 최대 매입가">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="머니툴킷">
+<link rel="canonical" href="https://ydw3010-glitch.github.io/money-toolkit/resale-margin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니툴킷">
+<meta property="og:title" content="중고거래·리셀 순수익·마진 계산기">
+<meta property="og:description" content="수수료·택배비·포장비·네고까지 반영한 순수익과 손익분기 판매가, 목표 마진 기준 최대 매입가를 계산합니다.">
+<meta property="og:url" content="https://ydw3010-glitch.github.io/money-toolkit/resale-margin.html">
+<meta property="og:image" content="https://ydw3010-glitch.github.io/money-toolkit/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f6fb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+(function(){try{var s=localStorage.getItem('mt-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "중고거래·리셀 순수익·마진 계산기",
+      "url": "https://ydw3010-glitch.github.io/money-toolkit/resale-margin.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "당근·번개장터·중고나라·크림 수수료와 택배비·포장비·네고 여유율을 반영해 순수익, 마진율, 손익분기 판매가, 목표 마진 기준 최대 매입가를 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "머니툴킷", "url": "https://ydw3010-glitch.github.io/money-toolkit/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "마진율과 ROI는 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "마진율은 순수익을 판매가로 나눈 값으로 매출 100원 중 몇 원이 남았는지를 보여 줍니다. ROI는 순수익을 내가 넣은 돈(매입가·배송비·부자재비)으로 나눈 값으로 투자한 돈 대비 몇 배를 벌었는지를 보여 줍니다. 10,000원에 사서 20,000원에 팔아 10,000원이 남으면 마진율은 50%, ROI는 100%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 판매가는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "순수익이 0이 되는 판매가를 찾는 계산입니다. 수수료가 판매가의 일정 비율이면 (매입가 + 배송비 + 포장비 + 기타비용) ÷ (1 − 수수료율)로 구하고, 고정 수수료나 부가세, 2만 원 이하 면제 같은 조건이 있으면 조건에 맞는 최소 판매가를 계산기가 직접 찾습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "네고 여유율은 왜 입력하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "중고거래에서는 흥정으로 가격이 깎이는 일이 흔합니다. 네고 여유율을 넣으면 깎인 가격에서도 남는지 확인할 수 있고, 목표 마진을 지키기 위한 최대 매입가도 보수적으로 계산됩니다. 예를 들어 판매가 100,000원에 여유율 5%를 넣으면 95,000원에 팔았을 때를 기준으로 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "번개장터 수수료는 3.5%인가요, 6%인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2025년 9월 17일 결제분부터 일반상점 판매자의 안전결제 수수료는 상품 금액의 6%입니다. 그 이전 자료에 남아 있는 3.5%는 구 요율입니다. 프로상점은 카테고리별 요율이 따로 적용되고, 번개머니로 정산하면 추가 혜택이 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="머니툴킷 홈">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">머니툴킷<small>MoneyToolkit</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="freelance-tax.html" class="nav-hide-sm">부업 실수령</a>
+      <a href="resale-margin.html" aria-current="page" class="nav-hide-sm">리셀 마진</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드로 바꾸기" title="다크 모드">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container calc-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span>
+      <span aria-current="page">중고거래·리셀 마진</span>
+    </nav>
+    <h1>중고거래·리셀 순수익 계산기</h1>
+    <p class="lead">수수료·택배비·포장비·흥정까지 빼고 <strong>실제로 남는 돈</strong>을 계산합니다. “얼마에 사야 30%가 남을까”와 “이 가격에 팔면 본전은 되는가”도 함께 알려 드려요.</p>
+  </div>
+
+  <div class="container">
+    <div class="calc">
+      <!-- ===== 입력 ===== -->
+      <div class="calc-main">
+        <section class="panel" aria-labelledby="input-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="input-title">거래 조건 입력</h2>
+              <p>값을 바꾸면 결과가 즉시 다시 계산됩니다.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="preset">판매 플랫폼</label>
+            <select id="preset">
+              <option value="daangn_direct">당근 직거래 (수수료 0%)</option>
+              <option value="daangn_pay">당근 안심결제·바로구매 (판매자 0%)</option>
+              <option value="bunjang" selected>번개장터 안전결제 (6%)</option>
+              <option value="joongna">중고나라 안심결제 (2.5%)</option>
+              <option value="kream">크림 (6% + 2,500원, 부가세 별도)</option>
+              <option value="custom">직접 입력</option>
+            </select>
+            <p class="field-hint" id="preset-note">번개장터 안전결제 판매 수수료 6% (2025.9.17 결제분부터, 일반상점)</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label" for="buy">매입가</label>
+              <div class="input-wrap">
+                <input id="buy" type="text" inputmode="numeric" data-money value="45000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="sell">판매가</label>
+              <div class="input-wrap">
+                <input id="sell" type="text" inputmode="numeric" data-money value="75000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chips" style="margin:-8px 0 18px" aria-label="빠른 판매가">
+            <button class="chip" type="button" data-chip="5000" data-target="#sell">+5,000</button>
+            <button class="chip" type="button" data-chip="10000" data-target="#sell">+1만</button>
+            <button class="chip" type="button" data-chip="50000" data-target="#sell">+5만</button>
+            <button class="chip" type="button" data-chip="100000" data-target="#sell">+10만</button>
+            <button class="chip" type="button" data-chip="0" data-chip-mode="set" data-target="#sell">0으로</button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label" for="buy-ship">매입 배송비</label>
+              <div class="input-wrap">
+                <input id="buy-ship" type="text" inputmode="numeric" data-money value="0">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="sell-ship">판매 배송비</label>
+              <div class="input-wrap">
+                <input id="sell-ship" type="text" inputmode="numeric" data-money value="3000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label" for="packing">포장·부자재비</label>
+              <div class="input-wrap">
+                <input id="packing" type="text" inputmode="numeric" data-money value="1000">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="other">기타 비용</label>
+              <div class="input-wrap">
+                <input id="other" type="text" inputmode="numeric" data-money value="0">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="nego">네고 여유율</label>
+              <span class="field-hint" id="nego-preview">판매가의 5%</span>
+            </div>
+            <div class="range-row">
+              <input id="nego" type="range" min="0" max="20" step="1" value="5" data-range-suffix="%" aria-label="네고 여유율">
+              <span class="range-value">5%</span>
+            </div>
+            <p class="field-hint" style="margin-top:6px">흥정으로 깎일 것을 대비해 판매가에서 미리 빼 두는 비율입니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="margin">목표 마진율</label>
+              <span class="field-hint">최대 매입가 계산 기준</span>
+            </div>
+            <div class="range-row">
+              <input id="margin" type="range" min="5" max="60" step="1" value="30" data-range-suffix="%" aria-label="목표 마진율">
+              <span class="range-value">30%</span>
+            </div>
+          </div>
+
+          <div class="field-grid" id="rate-fields">
+            <div class="field" style="margin-bottom:0">
+              <label class="field-label" for="rate">플랫폼 수수료율</label>
+              <div class="input-wrap">
+                <input id="rate" type="number" value="6" min="0" max="100" step="0.1" inputmode="decimal">
+                <span class="unit pct">%</span>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label class="field-label" for="fixed">고정 수수료</label>
+              <div class="input-wrap">
+                <input id="fixed" type="text" inputmode="numeric" data-money value="0">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <label class="check">
+              <input type="checkbox" id="vat">
+              <span class="check-text">수수료에 부가세 10% 붙이기
+                <small>크림처럼 수수료가 부가세 별도로 안내되는 플랫폼</small>
+              </span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="fee-ship">
+              <span class="check-text">배송비에도 수수료 적용
+                <small>상품가와 배송비를 합친 금액에 수수료가 붙는 경우</small>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="rate-table-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="rate-table-title">플랫폼 수수료 기준</h2>
+              <p>2026년 12월 확인 기준입니다. 정산서의 실제 요율이 다르면 직접 입력하세요.</p>
+            </div>
+          </div>
+          <div class="prose">
+            <table>
+              <thead>
+                <tr><th scope="col">플랫폼</th><th scope="col">판매자 부담</th><th scope="col">비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>당근 직거래</td><td>0%</td><td>플랫폼 수수료 없음</td></tr>
+                <tr><td>당근 안심결제·바로구매</td><td>0%</td><td>구매자가 3.3%(프로모션 2.2%) 부담</td></tr>
+                <tr><td>번개장터 안전결제</td><td>6%</td><td>2025.9.17 결제분부터 (구 3.5%)</td></tr>
+                <tr><td>중고나라 안심결제</td><td>2.5%</td><td>2026.7.28 결제분부터 · 2만 원 이하 면제</td></tr>
+                <tr><td>크림 (Level 1 일반)</td><td>6% + 2,500원</td><td>부가세 별도 · 등급 오르면 5.5%까지</td></tr>
+              </tbody>
+            </table>
+            <p class="note">중고나라의 2만 원 이하 수수료 면제는 계산기에 자동 반영됩니다. 크림은 검수센터로 보내는 배송비(선불)와 회수 배송비 5,000원이 별도로 발생할 수 있습니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 결과 ===== -->
+      <aside class="calc-aside" aria-label="계산 결과">
+        <div class="result-hero">
+          <p class="result-kicker">
+            <span>예상 순수익</span>
+            <span class="badge on-dark" id="result-badge" hidden></span>
+          </p>
+          <p class="result-amount" aria-live="polite">
+            <span id="result-amount">19,090</span><span class="won-sign">원</span>
+          </p>
+          <p class="result-caption" id="result-caption">판매가 75,000원 · 마진율 25.5%</p>
+
+          <div class="result-stats">
+            <div class="stat"><div class="k">정산액</div><div class="v" id="stat-settlement">70,500원</div></div>
+            <div class="stat"><div class="k">마진율</div><div class="v" id="stat-margin">25.5%</div></div>
+            <div class="stat"><div class="k">ROI (투자 대비)</div><div class="v" id="stat-roi">38.4%</div></div>
+            <div class="stat"><div class="k">총 투입 비용</div><div class="v" id="stat-cost">49,000원</div></div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn on-dark" type="button" id="copy-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              결과 복사
+            </button>
+            <button class="btn on-dark" type="button" id="reset-btn">초기화</button>
+          </div>
+        </div>
+
+        <section class="panel" aria-labelledby="breakdown-title" style="margin-top:18px">
+          <div class="panel-head" style="margin-bottom:12px">
+            <h3 id="breakdown-title">순수익 내역</h3>
+          </div>
+          <div class="rows" id="rows"></div>
+          <p class="note" id="result-note">수수료는 판매가 기준으로 계산했습니다.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="decision-title" style="margin-top:18px">
+          <div class="panel-head" style="margin-bottom:12px">
+            <h3 id="decision-title">매입 판단</h3>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="row-label">손익분기 판매가 <small>본전이 되는 최소 가격</small></span><span class="row-val" id="out-bep">0원</span></div>
+            <div class="row"><span class="row-label col">목표 마진 기준 최대 매입가 <small id="out-maxbuy-basis">표시가 기준</small></span><span class="row-val" id="out-maxbuy">0원</span></div>
+            <div class="row"><span class="row-label">현재 매입가</span><span class="row-val" id="out-buy">0원</span></div>
+            <div class="row"><span class="row-label">매입 여유</span><span class="row-val" id="out-room">0원</span></div>
+            <div class="row subtotal"><span class="row-label">네고 반영 판매가 <small id="out-nego-basis">5% 할인</small></span><span class="row-val" id="out-nego">0원</span></div>
+            <div class="row"><span class="row-label">그때 순수익 / 마진율</span><span class="row-val" id="out-nego-net">0원</span></div>
+          </div>
+          <div class="alert" id="decision-alert" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span id="decision-text"></span>
+          </div>
+          <div class="bar" aria-hidden="true"><i id="margin-bar" style="width:0%"></i></div>
+          <p class="note" id="margin-note">막대는 목표 마진율 대비 현재 마진율입니다.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== 설명 ===== -->
+  <section class="section" aria-labelledby="formula-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">계산 원리</span>
+        <h2 id="formula-title">이렇게 계산합니다</h2>
+        <p>수수료·배송비·부자재비를 모두 빼고 남은 금액이 순수익입니다. 어떤 숫자가 어디서 빠지는지 그대로 적었습니다.</p>
+      </div>
+      <div class="prose">
+        <h3>1) 정산액과 순수익</h3>
+        <div class="formula">수수료 = 판매가 × 수수료율 + 고정 수수료
+수수료 부가세 = 수수료 × 10%   (부가세 별도 플랫폼만)
+정산액 = 판매가 − 수수료 − 수수료 부가세
+<b>순수익 = 정산액 − 판매 배송비 − 포장·부자재비 − 기타 비용 − 매입가 − 매입 배송비</b></div>
+        <p>택배비를 판매자가 부담하는지 구매자가 부담하는지에 따라 순수익이 크게 달라집니다. 구매자가 배송비를 따로 내는 거래라면 ‘판매 배송비’를 0으로 두세요.</p>
+
+        <h3>2) 마진율과 ROI</h3>
+        <div class="formula">마진율 = 순수익 ÷ 판매가 × 100
+ROI = 순수익 ÷ (매입가 + 배송비 + 부자재비 + 기타 비용) × 100</div>
+        <p>마진율은 “판 매출 100원 중 몇 원이 남았나”를, ROI는 “내가 넣은 돈의 몇 %를 벌었나”를 보여 줍니다. 10,000원에 사서 20,000원에 팔아 10,000원이 남으면 마진율 50%, ROI 100%입니다.</p>
+
+        <h3>3) 손익분기 판매가</h3>
+        <div class="formula">순수익 = 0 이 되는 판매가
+(수수료가 단순 비율일 때) 판매가 = 총비용 ÷ (1 − 수수료율)</div>
+        <p>고정 수수료, 부가세, 2만 원 이하 면제처럼 조건이 붙으면 한 줄 식으로 풀리지 않습니다. 계산기는 조건을 그대로 넣고 순수익이 0을 넘는 가장 작은 판매가를 찾습니다.</p>
+
+        <h3>4) 목표 마진 기준 최대 매입가</h3>
+        <div class="formula">최대 매입가 = 판매가 × (1 − 목표 마진율) − 수수료 − 수수료 부가세
+             − 판매 배송비 − 포장·부자재비 − 기타 비용 − 매입 배송비</div>
+        <p>이 금액보다 비싸게 사면 목표 마진을 지킬 수 없습니다. 네고 여유율을 넣으면 그만큼 낮아진 판매가를 기준으로 계산되므로, 실제 협상에서도 무리가 없습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <!-- 광고: 애드센스 승인 후 이 위치(계산기 아래·FAQ 위)에 광고 단위 코드를 넣으세요. -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2 id="faq-title">리셀 마진 FAQ</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>마진율은 판매가 기준인가요, 매입가 기준인가요?</summary>
+          <div class="faq-a">
+            <p>이 계산기의 마진율은 판매가(매출) 대비 순수익입니다. 쇼핑몰·유통에서 말하는 마진율과 같은 방식입니다. 매입가 대비 수익률이 궁금하면 함께 표시되는 ROI를 보세요. ROI는 내가 넣은 돈 대비 얼마를 벌었는지를 보여 줍니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>수수료가 배송비에도 붙나요?</summary>
+          <div class="faq-a">
+            <p>플랫폼마다 다릅니다. 상품가에만 붙는 경우가 일반적이지만, 배송비를 포함한 결제 금액 전체에 부과되는 경우도 있습니다. 정산 내역에서 수수료가 배송비까지 포함해 계산됐다면 ‘배송비에도 수수료 적용’을 켜세요. 차액은 몇백 원 수준이지만 여러 건이 쌓이면 차이가 납니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>번개장터 수수료가 3.5%라고 알고 있었는데요?</summary>
+          <div class="faq-a">
+            <p>3.5%는 2025년 9월 이전 결제분에 적용되던 구 요율입니다. 지금은 일반상점 판매자의 안전결제 수수료가 상품 금액의 6%입니다. 프로상점은 카테고리별 요율이 따로 적용되며, 번개머니로 정산하면 추가 혜택이 붙습니다. 정확한 금액은 판매 승인 화면의 ‘정산 예정 금액’에서 확인하는 것이 가장 확실합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>중고나라 2만 원 이하 거래도 수수료가 있나요?</summary>
+          <div class="faq-a">
+            <p>2만 원 이하 거래는 판매·구매 수수료가 모두 면제됩니다. 그래서 이 계산기는 중고나라 프리셋에서 판매가가 20,000원 이하이면 수수료를 0으로 계산합니다. 20,000원을 조금 넘기면 수수료가 붙기 시작하므로, 가격을 정할 때 참고하세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>크림은 수수료 외에 어떤 비용이 더 드나요?</summary>
+          <div class="faq-a">
+            <p>판매자가 검수센터로 보내는 배송비(선불)와 회수 배송비 5,000원이 발생할 수 있고, 보관판매를 쓰면 창고 이용료가 붙습니다. 이 계산기의 ‘판매 배송비’에 실제로 부담하는 금액을 넣으면 순수익에 반영됩니다. 등급이 올라가면 등급 수수료가 6.0%에서 5.5%까지 낮아집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>네고 여유율은 몇 %로 두는 게 좋나요?</summary>
+          <div class="faq-a">
+            <p>품목과 가격대에 따라 다릅니다. 5만 원 이하 소액 품목은 3~5%, 10만 원 이상은 5~10%를 흔히 잡습니다. 판매가를 조금 높게 올려 두고 여유율을 크게 잡으면, 흥정이 들어와도 목표 마진을 지키기 쉽습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>계산 결과를 장부에 쓸 수 있나요?</summary>
+          <div class="faq-a">
+            <p>‘결과 복사’로 판매가·수수료·순수익을 복사해 스프레드시트에 붙여 넣을 수 있습니다. 사이트는 입력값을 저장하지 않으므로, 기록을 남기려면 복사해서 보관하세요.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="callout">
+        <h3>부업 수수료·세금도 함께 계산해 보세요</h3>
+        <p>크몽·배달·프리랜서 계약의 수수료와 3.3% 원천징수를 반영한 실수령액을 계산합니다. <a href="freelance-tax.html">부업·프리랜서 실수령 계산기 →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="머니툴킷 홈">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-text">머니툴킷<small>MoneyToolkit</small></span>
+        </a>
+        <p>부업·중고거래·생활 속 돈 계산을 빠르게 끝내는 계산기 모음. 회원가입 없이, 입력한 값은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html">홈</a>
+        <a href="freelance-tax.html">부업 실수령 계산기</a>
+        <a href="resale-margin.html">리셀 마진 계산기</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 머니툴킷 · MoneyToolkit</span>
+      <span>계산 결과는 참고용입니다. 실제 정산·세금은 플랫폼 정책과 개인 상황에 따라 달라질 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/resale-margin.js" defer></script>
+</body>
+</html>
