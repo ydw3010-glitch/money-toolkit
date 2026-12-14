@@ -321,11 +321,10 @@ img, svg { max-width: 100%; }
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
 }
 .quicknav-list::-webkit-scrollbar { display: none; }
-.quicknav-list > li { flex: none; scroll-snap-align: start; }
+.quicknav-list > li { flex: none; }
 
 .qn-pill {
   display: inline-flex;
