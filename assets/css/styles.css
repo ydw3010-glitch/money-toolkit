@@ -315,6 +315,9 @@ img, svg { max-width: 100%; }
 }
 .calc-picker-grid > li { grid-column: span 3; min-width: 0; }
 .calc-picker-grid > li.is-soon { grid-column: span 2; }
+/* 계산기 3종 + 예정 2종: 첫 줄에 3개, 둘째 줄에 2개로 나눠 빈칸 없이 채운다 */
+.calc-picker-grid[data-count="5"] > li { grid-column: span 2; }
+.calc-picker-grid[data-count="5"] > li.is-soon { grid-column: span 3; }
 
 .calc-pick {
   display: flex;
@@ -392,7 +395,9 @@ a.calc-pick[aria-current="page"]:hover { transform: none; }
   .calc-picker { max-width: none; padding: 14px; }
   .calc-picker-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .calc-picker-grid > li,
-  .calc-picker-grid > li.is-soon { grid-column: span 1; }
+  .calc-picker-grid > li.is-soon,
+  .calc-picker-grid[data-count="5"] > li,
+  .calc-picker-grid[data-count="5"] > li.is-soon { grid-column: span 1; }
   .calc-picker-grid > li.is-soon .calc-pick { flex-wrap: nowrap; gap: 6px; min-height: 46px; font-size: .84rem; }
 }
 
