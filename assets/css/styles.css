@@ -315,9 +315,9 @@ img, svg { max-width: 100%; }
 }
 .calc-picker-grid > li { grid-column: span 3; min-width: 0; }
 .calc-picker-grid > li.is-soon { grid-column: span 2; }
-/* 계산기 3종 + 예정 2종: 첫 줄에 3개, 둘째 줄에 2개로 나눠 빈칸 없이 채운다 */
+/* 계산기 4종 + 예정 1종: 첫 줄에 3개, 둘째 줄에 2개(마지막 두 칩은 반씩)로 빈칸 없이 채운다 */
 .calc-picker-grid[data-count="5"] > li { grid-column: span 2; }
-.calc-picker-grid[data-count="5"] > li.is-soon { grid-column: span 3; }
+.calc-picker-grid[data-count="5"] > li:nth-last-child(-n+2) { grid-column: span 3; }
 
 .calc-pick {
   display: flex;
@@ -1147,6 +1147,159 @@ details.advanced .advanced-body { padding-bottom: 14px; }
 .alert.ok { background: var(--ok-soft); color: var(--ok); }
 .alert.danger { background: var(--danger-soft); color: var(--danger); }
 .alert.warn { background: var(--warn-soft); color: var(--warn); }
+
+/* 대출 비교 카드 · 월별 상환 스케줄 표 */
+.cmp-list { display: grid; gap: 10px; }
+.cmp-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  padding: 11px 12px;
+}
+.cmp-card.is-active {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  background: color-mix(in srgb, var(--brand) 6%, var(--surface));
+}
+.cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: .88rem;
+}
+.cmp-head strong { letter-spacing: -.01em; }
+.cmp-card.is-active .cmp-head strong { color: var(--brand); }
+.cmp-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.cmp-pick {
+  font-size: .64rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  white-space: nowrap;
+}
+.cmp-pick.cmp-low { background: var(--ok-soft); color: var(--ok); }
+:root[data-theme="dark"] .cmp-pick:not(.cmp-low) { color: #0b1220; }
+.cmp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+}
+.cmp-grid > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.cmp-grid span { font-size: .7rem; color: var(--muted); font-weight: 600; }
+.cmp-grid b {
+  font-size: .82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+.cmp-empty {
+  font-size: .82rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.sched-count {
+  flex: none;
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.sched-scroll {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+.sched-table {
+  width: 100%;
+  min-width: 430px;
+  border-collapse: collapse;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+}
+.sched-table th, .sched-table td {
+  padding: 8px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+.sched-table th:first-child, .sched-table td:first-child { text-align: center; }
+.sched-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-weight: 700;
+  border-bottom: 1px solid var(--line-strong);
+}
+.sched-table tbody tr:last-child td { border-bottom: 0; }
+.sched-table tbody tr.is-change td { background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.sched-tag {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: .62rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+@media (max-width: 560px) {
+  .sched-scroll { max-height: 430px; }
+  .sched-table { min-width: 0; display: block; }
+  .sched-table thead { display: none; }
+  .sched-table tbody { display: grid; }
+  .sched-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 10px;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sched-table tbody tr:last-child { border-bottom: 0; }
+  .sched-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    border: 0;
+    padding: 1px 0;
+    font-size: .76rem;
+    text-align: right;
+  }
+  .sched-table td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: .71rem;
+    text-align: left;
+  }
+  .sched-table td:first-child {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    gap: 5px;
+    font-weight: 800;
+    font-size: .78rem;
+    text-align: left;
+  }
+  .sched-table td:first-child::before { content: "회차"; }
+  .sched-table tbody tr.is-change td { background: transparent; }
+  .sched-table tbody tr.is-change { background: color-mix(in srgb, var(--warn) 9%, transparent); }
+}
 
 /* 미니 스파크(간단 막대) */
 .bar {

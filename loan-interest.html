@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X5JZ922MD1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-X5JZ922MD1');
+</script>
+<title>대출 이자·상환 계산기 (원리금균등·원금균등·만기일시) | 머니툴킷</title>
+<meta name="description" content="대출 원금과 금리, 기간만 넣으면 원리금균등·원금균등·만기일시 상환의 월 납입금과 총 이자를 바로 비교합니다. 거치기간, 중도상환, 금리 변동 시나리오와 월별 상환 스케줄표까지 무료로 계산하세요.">
+<meta name="keywords" content="대출 이자 계산기, 원리금균등상환 계산기, 원금균등상환 계산기, 만기일시상환 계산기, 주택담보대출 계산기, 거치기간, 중도상환수수료, 금리 변동 시나리오, 대출 상환 스케줄">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="머니툴킷">
+<link rel="canonical" href="https://ydw3010-glitch.github.io/money-toolkit/loan-interest.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니툴킷">
+<meta property="og:title" content="대출 이자·상환 계산기 (원리금균등·원금균등·만기일시)">
+<meta property="og:description" content="3억 원을 연 4.5%로 30년 빌리면 월 1,520,056원. 세 가지 상환 방식과 거치기간·중도상환·금리 변동까지 한눈에 비교합니다.">
+<meta property="og:url" content="https://ydw3010-glitch.github.io/money-toolkit/loan-interest.html">
+<meta property="og:image" content="https://ydw3010-glitch.github.io/money-toolkit/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f6fb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+(function(){try{var s=localStorage.getItem('mt-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "대출 이자·상환 계산기",
+      "url": "https://ydw3010-glitch.github.io/money-toolkit/loan-interest.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "description": "대출 원금·금리·기간을 입력해 원리금균등상환, 원금균등상환, 만기일시상환의 월 납입금과 총 이자를 비교하고 거치기간·중도상환·금리 변동 시나리오와 월별 상환 스케줄을 계산하는 무료 계산기입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "머니툴킷", "url": "https://ydw3010-glitch.github.io/money-toolkit/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "3억 원을 연 4.5%로 30년 빌리면 월 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "원리금균등상환으로 빌리면 월 1,520,056원이고, 360개월 동안 내는 총 이자는 247,220,123원입니다. 원금균등상환은 첫 달 1,958,333원에서 시작해 마지막 달 836,458원으로 줄어들며 총 이자는 203,062,500원입니다. 만기일시상환은 매월 이자 1,125,000원만 내다가 360개월 차에 원금 3억 원을 함께 갚아 총 이자가 405,000,000원이 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "원리금균등상환과 원금균등상환은 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "원리금균등상환은 매달 원금과 이자를 합한 납입금이 같고, 원금균등상환은 매달 같은 원금을 갚고 남은 원금에 대한 이자를 내서 월 납입금이 첫 달에 가장 많고 점차 줄어듭니다. 같은 조건이라면 원금균등의 총 이자가 더 적지만 초기 부담이 큽니다. 3억 원, 연 4.5%, 30년 기준으로 총 이자는 원리금균등 247,220,123원, 원금균등 203,062,500원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "거치기간을 두면 총 이자가 얼마나 늘어나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "거치기간에는 원금을 갚지 않고 이자만 내기 때문에 원금이 줄지 않아 그만큼 이자가 늘어납니다. 3억 원, 연 4.5%, 30년 원리금균등에서 거치 24개월을 두면 매달 이자 1,125,000원만 내다가 25개월 차부터 1,571,939원을 내고, 총 이자는 255,171,370원으로 거치가 없을 때(247,220,123원)보다 약 795만 원 늘어납니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "중도상환수수료는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "중도상환금액 × 수수료율 × 남은 부과기간 ÷ 부과기간으로 계산하며, 금융소비자보호법상 부과기간은 대출 실행일부터 최대 3년(36개월)입니다. 36개월이 지나면 수수료가 없습니다. 2026년 계약 주택담보대출의 5대 은행 요율은 약 0.55~0.95% 수준입니다. 예를 들어 12개월 차에 1,000만 원을 갚고 요율이 0.7%라면 1,000만 원 × 0.7% × 24개월 ÷ 36개월 = 약 46,667원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "금리가 오르면 월 납입금은 얼마나 늘어나나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "3억 원, 30년 원리금균등 기준으로 연 4.5%일 때 월 1,520,056원이지만, 연 5.5%가 되면 월 1,703,367원으로 약 183,311원 늘어납니다. 대출 중 13개월 차부터 4.5%에서 5.5%로 오른다면 남은 기간 기준으로 월 납입금이 다시 계산되어 총 이자가 약 62,193,042원 늘어납니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "만기일시상환은 어떤 대출에 쓰나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "만기일시상환은 만기까지 원금을 갚지 않고 매달 이자만 내다가 만기에 원금 전액을 한 번에 갚는 방식입니다. 월 부담이 가장 적지만 총 이자가 가장 많고 만기에 큰 목돈이 필요합니다. 3억 원, 연 4.5%, 30년 기준으로 매달 1,125,000원씩 내다가 마지막 달에 301,125,000원을 갚고, 총 이자는 405,000,000원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과와 실제 은행 상환액이 다른 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 입력한 원금·금리·기간만으로 원 단위 반올림해 계산합니다. 실제 대출은 우대금리 적용, 인지세·보증료 같은 부대비용, 첫 달과 마지막 달의 일수 계산, 금리 변동 주기, 은행별 중도상환수수료 면제 한도 등에 따라 달라질 수 있습니다. 실제 상환 전에는 대출 약정서와 은행의 상환 스케줄을 확인하세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="머니툴킷 홈">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">머니툴킷<small>MoneyToolkit</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="freelance-tax.html" class="nav-hide-sm">부업 실수령</a>
+      <a href="resale-margin.html" class="nav-hide-sm">리셀 마진</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="다크 모드로 바꾸기" title="다크 모드">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<main id="main">
+  <div class="container calc-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="index.html">홈</a><span aria-hidden="true">›</span>
+      <span aria-current="page">대출이자</span>
+    </nav>
+    <h1>대출 이자·상환 계산기</h1>
+    <p class="lead">원리금균등·원금균등·만기일시를 나란히 비교하고, 거치기간·중도상환·금리 변동까지 반영해 월 납입금과 총 이자를 바로 확인합니다.</p>
+    <nav class="calc-picker" aria-label="계산기 선택">
+      <span class="calc-picker-label">계산기 전체 보기</span>
+      <ul class="calc-picker-grid" data-count="5">
+        <li><a class="calc-pick" href="freelance-tax.html"><span class="calc-pick-emoji" aria-hidden="true">💼</span><span class="calc-pick-text">부업·3.3%</span></a></li>
+        <li><a class="calc-pick" href="resale-margin.html"><span class="calc-pick-emoji" aria-hidden="true">📦</span><span class="calc-pick-text">중고·리셀</span></a></li>
+        <li><a class="calc-pick" href="jeonse-rent.html"><span class="calc-pick-emoji" aria-hidden="true">🏡</span><span class="calc-pick-text">전월세</span></a></li>
+        <li><a class="calc-pick" href="loan-interest.html" aria-current="page"><span class="calc-pick-emoji" aria-hidden="true">🏦</span><span class="calc-pick-text">대출이자</span></a></li>
+        <li class="is-soon"><span class="calc-pick" title="준비 중인 계산기입니다"><span class="calc-pick-label"><span class="calc-pick-emoji" aria-hidden="true">💳</span><span class="calc-pick-text">연봉실수령</span></span><span class="calc-pick-tag">예정</span></span></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="calc">
+      <!-- ===== 입력 ===== -->
+      <div class="calc-main">
+        <section class="panel" aria-labelledby="input-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="input-title">대출 조건 입력</h2>
+              <p>값을 바꾸면 비교표와 스케줄이 즉시 다시 계산됩니다.</p>
+            </div>
+          </div>
+
+          <div class="segmented" role="radiogroup" aria-label="상환 방식">
+            <label>
+              <input type="radio" name="method" id="method-equal" value="equal" checked>
+              <span>원리금균등</span>
+            </label>
+            <label>
+              <input type="radio" name="method" id="method-principal" value="principal">
+              <span>원금균등</span>
+            </label>
+            <label>
+              <input type="radio" name="method" id="method-bullet" value="bullet">
+              <span>만기일시</span>
+            </label>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="principal">대출 원금</label>
+              <span class="field-hint">실제 빌린 금액</span>
+            </div>
+            <div class="input-wrap amount-input">
+              <input id="principal" type="text" inputmode="numeric" data-money value="300,000,000">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" aria-label="빠른 금액">
+              <button class="chip" type="button" data-chip="50000000" data-target="#principal">+5천만</button>
+              <button class="chip" type="button" data-chip="100000000" data-target="#principal">+1억</button>
+              <button class="chip" type="button" data-chip="10000000" data-target="#principal">+1천만</button>
+              <button class="chip" type="button" data-chip="0" data-chip-mode="set" data-target="#principal">0으로</button>
+            </div>
+            <div class="range-row">
+              <input id="principal-range" type="range" min="0" max="1000000000" step="10000000" value="300000000" data-range-suffix="원" aria-label="대출 원금 슬라이더">
+              <span class="range-value">300,000,000원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="field-label" for="rate-num">연 금리</label>
+              <span class="field-hint" id="rate-hint">연 4.5% · 월 0.375%</span>
+            </div>
+            <div class="range-row" style="margin-top:0">
+              <input id="rate-range" type="range" min="0" max="15" step="0.1" value="4.5" data-range-suffix="%" aria-label="연 금리 슬라이더">
+              <span class="range-value">4.5%</span>
+            </div>
+            <div class="chips" aria-label="금리 빠른 선택">
+              <button class="chip" type="button" data-rate="4.5">4.5%</button>
+              <button class="chip" type="button" data-rate="5">5%</button>
+              <button class="chip" type="button" data-rate="5.5">5.5%</button>
+              <button class="chip" type="button" data-rate="6.5">6.5%</button>
+            </div>
+            <div class="input-wrap" style="max-width:190px; margin-top:12px">
+              <input id="rate-num" type="number" min="0" max="15" step="0.01" value="4.5" inputmode="decimal" aria-label="연 금리 직접 입력">
+              <span class="unit pct">%</span>
+            </div>
+            <p class="field-hint" style="margin-top:6px">2026년 12월 중순 5대 은행 주택담보대출 금리는 5년 고정 연 4.20~6.18%, 6개월 변동 연 4.45~6.75%였습니다. 내 대출 약정 금리를 넣어 보세요.</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field" style="margin-bottom:0">
+              <div class="field-head">
+                <label class="field-label" for="term">대출 기간</label>
+                <span class="field-hint" id="term-hint">30년 (360개월)</span>
+              </div>
+              <div class="input-wrap">
+                <input id="term" type="number" min="1" max="600" step="1" value="360" inputmode="numeric">
+                <span class="unit">개월</span>
+              </div>
+              <div class="chips" aria-label="기간 빠른 선택">
+                <button class="chip" type="button" data-term="120">10년</button>
+                <button class="chip" type="button" data-term="240">20년</button>
+                <button class="chip" type="button" data-term="360">30년</button>
+                <button class="chip" type="button" data-term="480">40년</button>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <div class="field-head">
+                <label class="field-label" for="grace">거치기간 (선택)</label>
+                <span class="field-hint" id="grace-hint">거치 없음 (첫 달부터 원금 상환)</span>
+              </div>
+              <div class="input-wrap">
+                <input id="grace" type="number" min="0" max="599" step="1" value="0" inputmode="numeric">
+                <span class="unit">개월</span>
+              </div>
+              <div class="chips" aria-label="거치기간 빠른 선택">
+                <button class="chip" type="button" data-grace="0">0개월</button>
+                <button class="chip" type="button" data-grace="12">1년</button>
+                <button class="chip" type="button" data-grace="24">2년</button>
+                <button class="chip" type="button" data-grace="36">3년</button>
+              </div>
+            </div>
+          </div>
+          <p class="field-hint" style="margin-top:10px">거치기간에는 원금은 그대로 두고 이자만 냅니다. 거치기간이 끝나면 남은 기간에 원금을 나눠 갚습니다.</p>
+
+          <details class="advanced" style="margin-top:16px">
+            <summary>중도상환 · 금리 변동 시나리오 (선택)</summary>
+            <div class="advanced-body">
+              <div class="field">
+                <div class="field-head">
+                  <label class="field-label" for="prepay">중도상환 금액</label>
+                  <span class="field-hint" id="prepay-hint">0원이면 중도상환 없음</span>
+                </div>
+                <div class="input-wrap amount-input">
+                  <input id="prepay" type="text" inputmode="numeric" data-money value="0">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips" aria-label="중도상환 금액 빠른 선택">
+                  <button class="chip" type="button" data-chip="10000000" data-target="#prepay">+1천만</button>
+                  <button class="chip" type="button" data-chip="50000000" data-target="#prepay">+5천만</button>
+                  <button class="chip" type="button" data-chip="100000000" data-target="#prepay">+1억</button>
+                  <button class="chip" type="button" data-chip="0" data-chip-mode="set" data-target="#prepay">0으로</button>
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field" style="margin-bottom:0">
+                  <label class="field-label" for="prepay-month">중도상환 시점 (개월 차)</label>
+                  <div class="input-wrap">
+                    <input id="prepay-month" type="number" min="1" max="600" step="1" value="12" inputmode="numeric">
+                    <span class="unit">개월</span>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label class="field-label" for="prepay-fee">중도상환수수료율</label>
+                  <div class="input-wrap">
+                    <input id="prepay-fee" type="number" min="0" max="10" step="0.05" value="0.7" inputmode="decimal">
+                    <span class="unit pct">%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="field-hint" style="margin:8px 0 14px">수수료 = 상환금액 × 요율 × 남은 부과기간 ÷ 부과기간(최대 3년=36개월). 36개월이 지난 뒤 갚으면 0원입니다. 2026년 계약 주택담보대출의 5대 은행 요율은 약 0.55~0.95% 수준입니다.</p>
+
+              <div class="field-grid">
+                <div class="field" style="margin-bottom:0">
+                  <label class="field-label" for="change-month">금리 변동 시점 (개월 차)</label>
+                  <div class="input-wrap">
+                    <input id="change-month" type="number" min="0" max="600" step="1" value="0" inputmode="numeric">
+                    <span class="unit">개월</span>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label class="field-label" for="change-rate">변동 후 연 금리</label>
+                  <div class="input-wrap">
+                    <input id="change-rate" type="number" min="0" max="30" step="0.1" value="5.5" inputmode="decimal">
+                    <span class="unit pct">%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chips" aria-label="금리 변동 빠른 선택">
+                <button class="chip" type="button" data-scenario="12:0.5">12개월 차 +0.5%p</button>
+                <button class="chip" type="button" data-scenario="12:1">12개월 차 +1%p</button>
+                <button class="chip" type="button" data-scenario="24:1">24개월 차 +1%p</button>
+                <button class="chip" type="button" data-scenario="12:-0.5">12개월 차 −0.5%p</button>
+              </div>
+              <p class="field-hint" style="margin-top:8px">변동 시점을 0으로 두면 금리 변동이 적용되지 않습니다. 금리가 바뀌는 달부터 남은 원금과 남은 기간에 새 금리를 적용해 다시 계산합니다.</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="panel" aria-labelledby="sched-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="sched-title">월별 상환 스케줄</h2>
+              <p>선택한 방식과 시나리오를 반영한 회차별 납입 내역입니다.</p>
+            </div>
+            <span class="sched-count" id="sched-head">총 360회차</span>
+          </div>
+          <div class="sched-scroll" tabindex="0" aria-label="월별 상환 스케줄 표">
+            <table class="sched-table">
+              <thead>
+                <tr>
+                  <th scope="col">회차</th>
+                  <th scope="col">납입금</th>
+                  <th scope="col">원금</th>
+                  <th scope="col">이자</th>
+                  <th scope="col">남은 원금</th>
+                </tr>
+              </thead>
+              <tbody id="sched-body"></tbody>
+            </table>
+          </div>
+          <p class="note" id="sched-note">선택한 상환 방식을 반영한 월별 내역입니다.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="rate-ref-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="rate-ref-title">2026년 12월 대출 금리 참고</h2>
+              <p>금리는 매달 바뀝니다. 실제 약정 금리를 넣어 계산하세요.</p>
+            </div>
+          </div>
+          <div class="prose">
+            <table>
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">2026년 12월 확인 기준</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>한국은행 기준금리</td><td>연 3.25% (2026.11.26 인상, 7월·8월·11월 세 차례 인상)</td></tr>
+                <tr><td>5대 은행 주담대 5년 고정금리</td><td>연 4.20~6.18% (2026.12.17 기준)</td></tr>
+                <tr><td>5대 은행 주담대 6개월 변동금리</td><td>연 4.45~6.75% (2026.12.17 기준)</td></tr>
+                <tr><td>5대 은행 신규 주담대 평균금리</td><td>연 5.116% (2026년 11월)</td></tr>
+                <tr><td>주담대 중도상환수수료율</td><td>2026년 계약분 약 0.55~0.95% (은행·고정/변동별 차이, 실행일부터 3년 경과 시 면제)</td></tr>
+              </tbody>
+            </table>
+            <p class="note">출처: 은행연합회·금융권 보도(뉴시스 2026.12.18, 머니투데이 2026.12.15, 파이낸셜뉴스 2026.12.10), 카카오뱅크 중도상환수수료 안내(2026.9). 5대 은행은 KB국민·신한·하나·우리·NH농협입니다. 은행별 우대금리와 상품 조건에 따라 실제 적용 금리는 달라집니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 결과 ===== -->
+      <aside class="calc-aside" aria-label="계산 결과">
+        <div class="result-hero">
+          <p class="result-kicker">
+            <span id="result-kicker">원리금균등 · 월 납입금(첫 달)</span>
+            <span class="badge on-dark" id="result-badge" hidden></span>
+          </p>
+          <p class="result-amount" aria-live="polite">
+            <span id="result-amount">1,520,056</span><span class="won-sign">원</span>
+          </p>
+          <p class="result-caption" id="result-caption">대출 300,000,000원 · 연 4.5% · 360개월(30년)</p>
+
+          <div class="result-stats">
+            <div class="stat"><div class="k">총 이자</div><div class="v" id="stat-interest">247,220,123원</div></div>
+            <div class="stat"><div class="k">총 상환액</div><div class="v" id="stat-total">547,220,123원</div></div>
+            <div class="stat"><div class="k">마지막 달 납입금</div><div class="v" id="stat-last">1,520,019원</div></div>
+            <div class="stat"><div class="k">원금 대비 이자</div><div class="v" id="stat-ratio">82.4%</div></div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn on-dark" type="button" id="copy-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              결과 복사
+            </button>
+            <button class="btn on-dark" type="button" id="reset-btn">초기화</button>
+          </div>
+        </div>
+
+        <section class="panel" aria-labelledby="breakdown-title" style="margin-top:18px">
+          <div class="panel-head" style="margin-bottom:12px">
+            <h3 id="breakdown-title">계산 내역</h3>
+          </div>
+          <div class="rows" id="rows"></div>
+          <p class="note" id="result-note">월 납입금 = 원금 × r × (1+r)^n ÷ ((1+r)^n − 1)</p>
+        </section>
+
+        <section class="panel" aria-labelledby="compare-title" style="margin-top:18px">
+          <div class="panel-head" style="margin-bottom:12px">
+            <h3 id="compare-title">세 가지 상환 방식 비교</h3>
+          </div>
+          <div class="cmp-list" id="compare-list"></div>
+          <p class="note" id="compare-note">거치기간을 반영한 기본 조건 기준입니다.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="scenario-title" style="margin-top:18px">
+          <div class="panel-head" style="margin-bottom:12px">
+            <h3 id="scenario-title">중도상환 · 금리 변동 시나리오</h3>
+          </div>
+          <div class="rows" id="scenario-rows"></div>
+          <div class="alert warn" id="scenario-alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span id="scenario-text"></span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== 설명 ===== -->
+  <section class="section" aria-labelledby="formula-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">계산 원리</span>
+        <h2 id="formula-title">이렇게 계산합니다</h2>
+        <p>상환 방식마다 원금을 갚는 속도가 다르고, 그만큼 이자 총액이 달라집니다. 어떤 금액에 무엇을 곱하는지 그대로 적었습니다.</p>
+      </div>
+      <div class="prose">
+        <h3>1) 원리금균등상환 — 매달 같은 금액</h3>
+        <div class="formula">r = 연 금리 ÷ 12 ÷ 100, n = 전체 개월 수
+<b>월 납입금 = 원금 × r × (1+r)^n ÷ ((1+r)^n − 1)</b>
+이자 = 남은 원금 × r,  원금 상환액 = 월 납입금 − 이자</div>
+        <p>3억 원을 연 4.5%로 30년(360개월) 빌리면 월 납입금은 1,520,056원입니다. 첫 달 이자 1,125,000원을 빼고 395,056원이 원금에서 줄어들며, 이 과정이 매달 반복됩니다. 360개월 동안 내는 총 이자는 247,220,123원, 총 상환액은 547,220,123원입니다.</p>
+
+        <h3>2) 원금균등상환 — 원금을 똑같이 나눠 갚기</h3>
+        <div class="formula">매월 원금 상환액 = 원금 ÷ n
+이자 = 남은 원금 × r
+<b>월 납입금 = 매월 원금 상환액 + 이자</b></div>
+        <p>같은 조건에서 매달 원금 833,333원씩 갚으므로 첫 달 납입금은 1,958,333원으로 가장 많고, 원금이 줄어드는 만큼 이자도 줄어 마지막 달에는 836,458원이 됩니다. 총 이자는 203,062,500원으로 원리금균등보다 약 4,416만 원 적지만, 초기 월 부담이 약 43만 8천 원 더 큽니다.</p>
+
+        <h3>3) 만기일시상환 — 이자만 내다가 만기에 원금</h3>
+        <div class="formula">매월 이자 = 남은 원금 × r
+마지막 회차 납입금 = 남은 원금 + 마지막 달 이자</div>
+        <p>같은 조건에서 매달 1,125,000원씩 이자만 내다가 360개월 차에 원금 3억 원을 함께 갚습니다. 마지막 달 납입금은 301,125,000원이고 총 이자는 405,000,000원으로 세 방식 중 가장 많습니다. 월 부담은 적지만 만기에 큰 목돈이 필요합니다.</p>
+
+        <h3>4) 거치기간이 있으면</h3>
+        <div class="formula">거치기간(1 ~ g개월) = 매월 이자만 납부, 원금 변화 없음
+거치 후 = 남은 개월(n − g)에 원금을 다시 배분</div>
+        <p>거치기간에는 원금이 줄지 않기 때문에 이자가 줄지 않습니다. 3억 원, 연 4.5%, 30년 원리금균등에서 거치 24개월을 두면 첫 24개월은 1,125,000원씩 내고, 25개월 차부터 1,571,939원을 냅니다. 총 이자는 255,171,370원으로 거치가 없을 때보다 약 795만 원 늘어납니다.</p>
+
+        <h3>5) 중도상환과 수수료</h3>
+        <div class="formula">중도상환 후 = 남은 원금을 남은 개월 수로 다시 계산
+중도상환수수료 = 상환금액 × 요율 × 남은 부과기간 ÷ 부과기간(최대 36개월)</div>
+        <p>금융소비자보호법에 따라 중도상환수수료는 대출 실행일부터 3년(36개월) 안에 갚을 때만 부과됩니다. 36개월이 지나면 0원입니다. 3억 원, 연 4.5%, 30년 원리금균등에서 12개월 차에 1,000만 원을 갚고 요율이 0.7%라면 수수료는 약 46,667원이고, 남은 원금 2억 8,516만 원을 348개월에 다시 나눠 월 납입금이 1,468,557원으로 줄어듭니다. 총 이자는 7,921,888원 줄어 수수료를 빼도 7,875,221원이 남습니다.</p>
+
+        <h3>6) 금리 변동</h3>
+        <div class="formula">변동 시점부터 남은 원금·남은 개월 수에 새 금리(r')를 적용해 월 납입금을 다시 계산</div>
+        <p>3억 원, 30년 원리금균등에서 13개월 차부터 금리가 4.5%에서 5.5%로 오르면, 남은 원금 약 2억 9,516만 원을 348개월에 새 금리로 다시 나눠 월 납입금이 1,698,772원이 됩니다. 총 이자는 309,413,165원으로 62,193,042원 늘어납니다. 금리가 오를수록, 변동 시점이 빠를수록 부담이 커집니다.</p>
+
+        <h3>7) 세 가지 상환 방식 한눈에 비교</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">방식</th><th scope="col">첫 달 납입금</th><th scope="col">마지막 달 납입금</th><th scope="col">총 이자</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>원리금균등</td><td>1,520,056원</td><td>1,520,019원</td><td>247,220,123원</td></tr>
+            <tr><td>원금균등</td><td>1,958,333원</td><td>836,458원</td><td>203,062,500원</td></tr>
+            <tr><td>만기일시</td><td>1,125,000원</td><td>301,125,000원</td><td>405,000,000원</td></tr>
+          </tbody>
+        </table>
+        <p class="note">대출 300,000,000원 · 연 4.5% · 360개월 · 거치기간 0개월 기준, 원 단위 반올림.</p>
+
+        <h3>8) 이 계산기가 반영하지 않는 것</h3>
+        <p>우대금리, 인지세·보증료·감정평가비 같은 부대비용, 첫 달과 마지막 달의 실제 일수, 금리 변동 주기(6개월·1년 등), 은행별 연간 중도상환 면제 한도, 연체이자, DSR·LTV 규제는 계산에 넣지 않았습니다. 실제 대출 조건은 은행 상품설명서와 대출 약정서를 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <!-- 광고: 애드센스 승인 후 이 위치(계산기 아래·FAQ 위)에 광고 단위 코드를 넣으세요. -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2 id="faq-title">대출 이자·상환 FAQ</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>3억 원을 연 4.5%로 30년 빌리면 월 얼마인가요?</summary>
+          <div class="faq-a">
+            <p>원리금균등상환으로 빌리면 월 1,520,056원이고, 360개월 동안 내는 총 이자는 247,220,123원입니다. 원금균등상환은 첫 달 1,958,333원에서 시작해 마지막 달 836,458원으로 줄어들며 총 이자는 203,062,500원입니다. 만기일시상환은 매월 이자 1,125,000원만 내다가 360개월 차에 원금 3억 원을 함께 갚아 총 이자가 405,000,000원이 됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>원리금균등상환과 원금균등상환은 무엇이 다른가요?</summary>
+          <div class="faq-a">
+            <p>원리금균등상환은 매달 원금과 이자를 합한 납입금이 같고, 원금균등상환은 매달 같은 원금을 갚고 남은 원금에 대한 이자를 내서 월 납입금이 첫 달에 가장 많고 점차 줄어듭니다. 같은 조건이라면 원금균등의 총 이자가 더 적지만 초기 부담이 큽니다. 3억 원, 연 4.5%, 30년 기준으로 총 이자는 원리금균등 247,220,123원, 원금균등 203,062,500원입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>거치기간을 두면 총 이자가 얼마나 늘어나나요?</summary>
+          <div class="faq-a">
+            <p>거치기간에는 원금을 갚지 않고 이자만 내기 때문에 원금이 줄지 않아 그만큼 이자가 늘어납니다. 3억 원, 연 4.5%, 30년 원리금균등에서 거치 24개월을 두면 매달 이자 1,125,000원만 내다가 25개월 차부터 1,571,939원을 내고, 총 이자는 255,171,370원으로 거치가 없을 때(247,220,123원)보다 약 795만 원 늘어납니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>중도상환수수료는 어떻게 계산하나요?</summary>
+          <div class="faq-a">
+            <p>중도상환금액 × 수수료율 × 남은 부과기간 ÷ 부과기간으로 계산하며, 금융소비자보호법상 부과기간은 대출 실행일부터 최대 3년(36개월)입니다. 36개월이 지나면 수수료가 없습니다. 2026년 계약 주택담보대출의 5대 은행 요율은 약 0.55~0.95% 수준입니다. 예를 들어 12개월 차에 1,000만 원을 갚고 요율이 0.7%라면 1,000만 원 × 0.7% × 24개월 ÷ 36개월 = 약 46,667원입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>금리가 오르면 월 납입금은 얼마나 늘어나나요?</summary>
+          <div class="faq-a">
+            <p>3억 원, 30년 원리금균등 기준으로 연 4.5%일 때 월 1,520,056원이지만, 연 5.5%가 되면 월 1,703,367원으로 약 183,311원 늘어납니다. 대출 중 13개월 차부터 4.5%에서 5.5%로 오른다면 남은 기간 기준으로 월 납입금이 다시 계산되어 총 이자가 약 62,193,042원 늘어납니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>만기일시상환은 어떤 대출에 쓰나요?</summary>
+          <div class="faq-a">
+            <p>만기일시상환은 만기까지 원금을 갚지 않고 매달 이자만 내다가 만기에 원금 전액을 한 번에 갚는 방식입니다. 월 부담이 가장 적지만 총 이자가 가장 많고 만기에 큰 목돈이 필요합니다. 3억 원, 연 4.5%, 30년 기준으로 매달 1,125,000원씩 내다가 마지막 달에 301,125,000원을 갚고, 총 이자는 405,000,000원입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>계산 결과와 실제 은행 상환액이 다른 이유는 무엇인가요?</summary>
+          <div class="faq-a">
+            <p>이 계산기는 입력한 원금·금리·기간만으로 원 단위 반올림해 계산합니다. 실제 대출은 우대금리 적용, 인지세·보증료 같은 부대비용, 첫 달과 마지막 달의 일수 계산, 금리 변동 주기, 은행별 중도상환수수료 면제 한도 등에 따라 달라질 수 있습니다. 실제 상환 전에는 대출 약정서와 은행의 상환 스케줄을 확인하세요.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="callout">
+        <h3>대출 받기 전에 다른 계산도 함께</h3>
+        <p>전세 대출과 월세를 비교하려면 <a href="jeonse-rent.html">전월세 전환율·월세 계산기 →</a>, 대출 상환 뒤 남는 부업 수입은 <a href="freelance-tax.html">부업·프리랜서 실수령 계산기 →</a>에서 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="머니툴킷 홈">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-text">머니툴킷<small>MoneyToolkit</small></span>
+        </a>
+        <p>부업·중고거래·생활 속 돈 계산을 빠르게 끝내는 계산기 모음. 회원가입 없이, 입력한 값은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html">홈</a>
+        <a href="freelance-tax.html">부업 실수령 계산기</a>
+        <a href="resale-margin.html">리셀 마진 계산기</a>
+        <a href="jeonse-rent.html">전월세 전환 계산기</a>
+        <a href="loan-interest.html">대출이자 계산기</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 머니툴킷 · MoneyToolkit</span>
+      <span>계산 결과는 참고용입니다. 실제 금리·수수료·상환액은 금융기관 약정 조건에 따라 달라질 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/common.js" defer></script>
+<script src="assets/js/loan-interest.js" defer></script>
+</body>
+</html>
