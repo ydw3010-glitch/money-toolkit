@@ -397,7 +397,8 @@ a.calc-pick[aria-current="page"]:hover { transform: none; }
   .calc-picker-grid > li,
   .calc-picker-grid > li.is-soon,
   .calc-picker-grid[data-count="5"] > li,
-  .calc-picker-grid[data-count="5"] > li.is-soon { grid-column: span 1; }
+  .calc-picker-grid[data-count="5"] > li.is-soon,
+  .calc-picker-grid[data-count="5"] > li:nth-last-child(-n+2) { grid-column: span 1; }
   .calc-picker-grid > li.is-soon .calc-pick { flex-wrap: nowrap; gap: 6px; min-height: 46px; font-size: .84rem; }
 }
 
@@ -1504,4 +1505,58 @@ details.advanced .advanced-body { padding-bottom: 14px; }
   .site-header, .calc-picker, .site-footer, .result-actions, .chips, input[type="range"], .ad-slot { display: none !important; }
   body { background: #fff; }
   .panel, .result-hero { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* ---------- 15. 연봉 실수령액 계산기 ---------- */
+.stack-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-3);
+  margin: 4px 0 10px;
+}
+.stack-bar > span { display: block; height: 100%; }
+.stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.stack-legend > span { display: inline-flex; align-items: center; white-space: nowrap; }
+.stack-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 5px;
+  flex: none;
+}
+
+.ded-list { display: grid; gap: 10px; }
+.ded-item { min-width: 0; }
+.ded-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .87rem;
+}
+.ded-name { font-weight: 700; color: var(--text-soft); min-width: 0; }
+.ded-name small { font-weight: 500; color: var(--muted); font-size: .74rem; }
+.ded-amt {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ded-item .bar { height: 6px; margin-top: 5px; }
+.ded-item .bar > i { transition: width .25s ease; }
+
+.salary-ref-table th, .salary-ref-table td { white-space: nowrap; padding: 8px 9px; }
+@media (max-width: 480px) {
+  .salary-ref-table { font-size: .8rem; }
+  .salary-ref-table th, .salary-ref-table td { padding: 7px 6px; }
 }
