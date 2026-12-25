@@ -315,9 +315,8 @@ img, svg { max-width: 100%; }
 }
 .calc-picker-grid > li { grid-column: span 3; min-width: 0; }
 .calc-picker-grid > li.is-soon { grid-column: span 2; }
-/* 계산기 4종 + 예정 1종: 첫 줄에 3개, 둘째 줄에 2개(마지막 두 칩은 반씩)로 빈칸 없이 채운다 */
-.calc-picker-grid[data-count="5"] > li { grid-column: span 2; }
-.calc-picker-grid[data-count="5"] > li:nth-last-child(-n+2) { grid-column: span 3; }
+/* 계산기 6종: 모바일은 3개씩 2줄(3+3), 760px 이상은 6칸 한 줄 */
+.calc-picker-grid[data-count="6"] > li { grid-column: span 2; }
 
 .calc-pick {
   display: flex;
@@ -383,6 +382,7 @@ a.calc-pick[aria-current="page"]:hover { transform: none; }
 @media (max-width: 720px) {
   .calc-picker { margin-top: 14px; padding: 10px; }
   .calc-pick { font-size: .86rem; min-height: 44px; }
+  .calc-picker-grid[data-count="6"] .calc-pick { font-size: .76rem; gap: 4px; padding-inline: 2px; }
   .calc-picker-grid > li.is-soon .calc-pick { font-size: .78rem; min-height: 44px; }
 }
 @media (max-width: 360px) {
@@ -390,16 +390,17 @@ a.calc-pick[aria-current="page"]:hover { transform: none; }
   .calc-picker-grid > li.is-soon .calc-pick { flex-direction: column; gap: 2px; font-size: .74rem; padding-inline: 4px; }
   .calc-picker-grid > li.is-soon .calc-pick-label { flex-direction: column; gap: 1px; }
   .calc-pick { font-size: .82rem; padding-inline: 4px; }
+  .calc-picker-grid[data-count="6"] .calc-pick { font-size: .76rem; gap: 4px; }
 }
 @media (min-width: 760px) {
   .calc-picker { max-width: none; padding: 14px; }
-  .calc-picker-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .calc-picker-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .calc-picker-grid > li,
   .calc-picker-grid > li.is-soon,
-  .calc-picker-grid[data-count="5"] > li,
-  .calc-picker-grid[data-count="5"] > li.is-soon,
-  .calc-picker-grid[data-count="5"] > li:nth-last-child(-n+2) { grid-column: span 1; }
+  .calc-picker-grid[data-count="6"] > li,
+  .calc-picker-grid[data-count="6"] > li.is-soon { grid-column: span 1; }
   .calc-picker-grid > li.is-soon .calc-pick { flex-wrap: nowrap; gap: 6px; min-height: 46px; font-size: .84rem; }
+  .calc-picker-grid[data-count="6"] .calc-pick { font-size: .84rem; gap: 5px; padding-inline: 4px; }
 }
 
 /* ---------- 5. 히어로 ---------- */
@@ -700,6 +701,13 @@ a.calc-pick[aria-current="page"]:hover { transform: none; }
 @media (max-width: 380px) {
   .segmented span { font-size: .8rem; padding: 8px 6px; }
 }
+/* 부가세·종소세 페이지: 큰 탭(부가가치세 / 종합소득세) */
+.calc-tabs span { padding: 11px 10px; font-size: .95rem; }
+.calc-tabs input:checked + span {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #fff;
+}
+:root[data-theme="dark"] .calc-tabs input:checked + span { color: #0b1220; }
 
 /* ---------- 9. 폼 ---------- */
 .field { margin-bottom: 18px; }
